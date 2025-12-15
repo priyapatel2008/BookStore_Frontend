@@ -6,9 +6,11 @@ import { toast, ToastContainer } from "react-toastify"
 const Home = () => {
   const [books, setBooks] = useState([]);
 
+
+  let API_URL = import.meta.env.VITE_API_URL;
   // Fetch books from backend
   useEffect(() => {
-    fetch("http://localhost:8000/api/books")
+    fetch("${API_URL}/books")
       .then((res) => res.json())
       .then((data) => {
         if(data.success){
@@ -25,7 +27,7 @@ const Home = () => {
   const handleDelete = async (id) => {
      if (window.confirm("Are you sure you want to delete this book?"))
    try {
-    const res = await fetch(`http://localhost:8000/api/books/${id}`, { method: "DELETE" });
+    const res = await fetch(`${API_URL}/books/${id}`, { method: "DELETE" });
      const data = await res.json()
      if(data.success){
      setBooks(books.filter((book) => book._id !== id));

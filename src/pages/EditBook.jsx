@@ -8,8 +8,10 @@ const EditBook = () => {
   const navigate = useNavigate();
   const [book, setBook] = useState(null);
 
+
+   let API_URL = import.meta.env.VITE_API_URL;
 useEffect(() => {
-  fetch(`http://localhost:8000/api/books/${id}`)
+  fetch(`${API_URL}/books/${id}`)
     .then(res => res.json())
     .then(data => {
       if (data.success) setBook(data.book) 
@@ -20,7 +22,7 @@ useEffect(() => {
 
   const handleUpdateBook = async (updatedBook) => {
     try {
-      const res = await fetch(`http://localhost:8000/api/books/${id}`, {
+      const res = await fetch(`${API_URL}/books/${id}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedBook),
